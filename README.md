@@ -24,6 +24,58 @@ To get a list of all available commands and options, run:
 syncer --help
 ```
 
+### ADB Synchronization
+
+`syncer` supports synchronizing files to and from Android devices via ADB.
+
+**Prerequisites:**
+*   `adb` command-line tool must be installed and available in your system's PATH.
+*   Your Android device must be connected with USB debugging enabled.
+
+**Syncing to an ADB device (Local to ADB):**
+
+To push files from your local machine to an ADB device, specify the destination path with the `adb:` prefix.
+
+```bash
+syncer /path/to/local/source adb:/path/on/device
+```
+
+Example:
+```bash
+syncer ./my-local-files adb:/sdcard/MySyncedFolder
+```
+
+**Syncing from an ADB device (ADB to Local):**
+
+To pull files from an ADB device to your local machine, specify the source path with the `adb:` prefix.
+
+```bash
+syncer adb:/path/on/device /path/to/local/destination
+```
+
+Example:
+```bash
+syncer adb:/sdcard/DCIM/Camera ./MyPhonePhotos
+```
+
+**Specifying a Device:**
+
+If you have multiple ADB devices connected, you must specify the device's serial number using the `--device` flag:
+
+```bash
+syncer <source> <destination> --device <serial_number>
+```
+
+Example (Local to ADB):
+```bash
+syncer ./app/build adb:/data/local/tmp/app --device R11111111Z
+```
+
+Example (ADB to Local):
+```bash
+syncer adb:/sdcard/logs ./device-logs --device R11111111Z
+```
+
 ## Building from Source
 
 If you prefer to compile the project without installing it globally, you can build it directly from the source code.
